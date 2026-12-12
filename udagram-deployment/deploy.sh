@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 for key in DOCKER_USERNAME IMAGE_TAG POSTGRES_HOST POSTGRES_DB AWS_BUCKET AWS_REGION; do
   [[ ${!key:-} =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "Missing or invalid $key" >&2; exit 1; }
 done
-[[ $IMAGE_TAG =~ ^[0-9a-f]{40}$ ]] || { echo "Set IMAGE_TAG to the Travis commit SHA" >&2; exit 1; }
-for key in POSTGRES_USERNAME POSTGRES_PASSWORD JWT_SECRET MEDIA_AWS_ACCESS_KEY_ID MEDIA_AWS_SECRET_ACCESS_KEY MEDIA_AWS_SESSION_TOKEN; do
+[[ $IMAGE_TAG =~ ^[0-9a-f]{40}$ ]] || { echo "Set IMAGE_TAG to the source commit SHA used for all four images" >&2; exit 1; }
+for key in POSTGRES_USERNAME POSTGRES_PASSWORD JWT_SECRET; do
   [[ -n ${!key:-} && ${!key} != *$'\n'* && ${!key} != *$'\r'* ]] ||
     { echo "Missing or invalid $key" >&2; exit 1; }
 done
@@ -19,15 +19,11 @@ context=$(kubectl config current-context)
   { echo "Choose the intended EKS context using aws eks update-kubeconfig" >&2; exit 1; }
 kube() { kubectl --context "$context" --namespace udagram "$@"; }
 kube create namespace udagram --dry-run=client -o yaml | kube apply -f -
-make_secret() {
-  local name="$1" key
-  shift
-  for key in "$@"; do printf '%s=%s\n' "${key#MEDIA_}" "${!key}"; done |
-    kube create secret generic "$name" --from-env-file=/dev/stdin --dry-run=client -o yaml |
-    kube apply --server-side -f -
-}
-make_secret env-secret POSTGRES_USERNAME POSTGRES_PASSWORD JWT_SECRET
-make_secret aws-secret MEDIA_AWS_ACCESS_KEY_ID MEDIA_AWS_SECRET_ACCESS_KEY MEDIA_AWS_SESSION_TOKEN
+kube create serviceaccount udagram-feed --dry-run=client -o yaml | kube apply -f -
+for key in POSTGRES_USERNAME POSTGRES_PASSWORD JWT_SECRET; do
+  printf '%s=%s\n' "$key" "${!key}"
+done | kube create secret generic env-secret --from-env-file=/dev/stdin --dry-run=client -o yaml |
+  kube apply --server-side -f -
 kube create configmap rds-trust --from-file="rds.pem=$RDS_CA_FILE" --dry-run=client -o yaml | kube apply -f -
 render() {
   sed -e 's/${DOCKER_USERNAME}/'"$DOCKER_USERNAME"'/g' \

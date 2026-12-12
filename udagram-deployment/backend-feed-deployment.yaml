@@ -12,6 +12,7 @@ spec:
       labels:
         app: backend-feed
     spec:
+      serviceAccountName: udagram-feed
       automountServiceAccountToken: false
       containers:
         - name: backend-feed
@@ -24,8 +25,6 @@ spec:
                 name: env-config
             - secretRef:
                 name: env-secret
-            - secretRef:
-                name: aws-secret
           volumeMounts:
             - name: rds-trust
               mountPath: /etc/rds
