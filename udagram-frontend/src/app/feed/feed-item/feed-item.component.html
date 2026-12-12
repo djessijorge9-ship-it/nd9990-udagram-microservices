@@ -1,0 +1,6 @@
+<ion-card class="photo-card" *ngIf="feedItem">
+  <img [src]="feedItem.url" [alt]="feedItem.caption" loading="lazy">
+  <ion-card-content>
+    <p>{{feedItem.caption}}</p>
+  </ion-card-content>
+</ion-card>

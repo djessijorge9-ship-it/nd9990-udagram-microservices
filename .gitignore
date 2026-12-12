@@ -1,0 +1,11 @@
+node_modules/
+www/
+.env*
+*.log
+*.pem
+*.key
+.aws/
+set_env.sh
+*secret*.y*ml
+credentials
+.DS_Store

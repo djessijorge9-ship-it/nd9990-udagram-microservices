@@ -1,0 +1,2 @@
+<ion-button *ngIf="isLoggedIn; else guest" type="button" (click)="presentUploadForm()">New post</ion-button>
+<ng-template #guest><span>Log in to share a photo.</span></ng-template>

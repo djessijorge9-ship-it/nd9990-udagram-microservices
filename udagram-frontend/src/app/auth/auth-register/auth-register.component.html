@@ -1,0 +1,12 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit($event)">
+    <h1>Create account</h1>
+    <ion-input label="Email" labelPlacement="stacked" type="email" autocomplete="email" formControlName="email"></ion-input>
+    <ion-input label="Password" labelPlacement="stacked" type="password" autocomplete="new-password" formControlName="password" helperText="Use at least 8 characters."></ion-input>
+    <ion-input label="Confirm password" labelPlacement="stacked" type="password" autocomplete="new-password" formControlName="password_confirm"></ion-input>
+    <p role="alert" *ngIf="registerForm.hasError('passwordsMisMatch') && registerForm.controls['password_confirm'].dirty">Passwords do not match.</p>
+    <p role="alert" *ngIf="error">{{ error }}</p>
+    <ion-button type="submit" [disabled]="registerForm.invalid || busy">Create account</ion-button>
+    <ion-button type="button" fill="clear" (click)="cancel()" [disabled]="busy">Cancel</ion-button>
+  </form>
+</ion-content>

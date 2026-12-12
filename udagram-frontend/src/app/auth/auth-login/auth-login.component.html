@@ -1,0 +1,10 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit($event)">
+    <h1>Log in</h1>
+    <ion-input label="Email" labelPlacement="stacked" type="email" autocomplete="email" formControlName="email"></ion-input>
+    <ion-input label="Password" labelPlacement="stacked" type="password" autocomplete="current-password" formControlName="password"></ion-input>
+    <p role="alert" *ngIf="error">{{ error }}</p>
+    <ion-button type="submit" [disabled]="loginForm.invalid || busy">Log in</ion-button>
+    <ion-button type="button" fill="clear" (click)="cancel()" [disabled]="busy">Cancel</ion-button>
+  </form>
+</ion-content>

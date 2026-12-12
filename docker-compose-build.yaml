@@ -1,0 +1,17 @@
+services:
+  reverseproxy:
+    build:
+      context: ./udagram-reverseproxy
+    image: reverseproxy:local
+  backend-user:
+    build:
+      context: ./udagram-api-user
+    image: udagram-api-user:local
+  backend-feed:
+    build:
+      context: ./udagram-api-feed
+    image: udagram-api-feed:local
+  frontend:
+    build:
+      context: ./udagram-frontend
+    image: udagram-frontend:local

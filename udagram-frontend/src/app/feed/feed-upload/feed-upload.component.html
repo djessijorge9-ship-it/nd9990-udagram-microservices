@@ -1,0 +1,13 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="uploadForm" (ngSubmit)="onSubmit($event)">
+    <h1>Share a photo</h1>
+    <label>Photo (JPEG or PNG, up to 5 MiB)
+      <input type="file" (change)="selectImage($event)" accept="image/jpeg,image/png">
+    </label>
+    <img *ngIf="previewDataUrl" [src]="previewDataUrl" alt="Selected photo preview">
+    <ion-input label="Caption" labelPlacement="stacked" type="text" formControlName="caption" maxlength="255"></ion-input>
+    <p role="alert" *ngIf="error">{{ error }}</p>
+    <ion-button type="submit" [disabled]="uploadForm.invalid || !file">Post</ion-button>
+    <ion-button type="button" fill="clear" (click)="cancel()">Cancel</ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,8 @@
+[
+  {
+    "AllowedOrigins": ["http://localhost:8100"],
+    "AllowedMethods": ["PUT", "GET", "HEAD"],
+    "AllowedHeaders": ["content-type"],
+    "MaxAgeSeconds": 300
+  }
+]

@@ -1,0 +1,36 @@
+x-api-env: &api-env
+  POSTGRES_USERNAME: ${POSTGRES_USERNAME:?required}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+  POSTGRES_DB: ${POSTGRES_DB:?required}
+  POSTGRES_HOST: ${POSTGRES_HOST:?required}
+  POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+  POSTGRES_SSL: ${POSTGRES_SSL:-true}
+  JWT_SECRET: ${JWT_SECRET:?required}
+  NODE_EXTRA_CA_CERTS: /certs/rds.pem
+  URL: http://localhost:8100
+
+services:
+  reverseproxy:
+    image: reverseproxy:local
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [backend-user, backend-feed]
+  backend-user:
+    image: udagram-api-user:local
+    environment: *api-env
+    volumes:
+      - "${RDS_CA_FILE:?required}:/certs/rds.pem:ro"
+  backend-feed:
+    image: udagram-api-feed:local
+    environment:
+      <<: *api-env
+      AWS_REGION: ${AWS_REGION:?required}
+      AWS_BUCKET: ${AWS_BUCKET:?required}
+      AWS_ACCESS_KEY_ID: ${MEDIA_AWS_ACCESS_KEY_ID:?required}
+      AWS_SECRET_ACCESS_KEY: ${MEDIA_AWS_SECRET_ACCESS_KEY:?required}
+      AWS_SESSION_TOKEN: ${MEDIA_AWS_SESSION_TOKEN:?required}
+    volumes:
+      - "${RDS_CA_FILE:?required}:/certs/rds.pem:ro"
+  frontend:
+    image: udagram-frontend:local
+    ports: ["127.0.0.1:8100:80"]
+    depends_on: [reverseproxy]

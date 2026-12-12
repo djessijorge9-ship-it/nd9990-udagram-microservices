@@ -1,0 +1,17 @@
+language: minimal
+os: linux
+dist: jammy
+services:
+  - docker
+install: skip
+script:
+  - docker build -t udagram-api-user:local ./udagram-api-user
+  - docker build -t udagram-api-feed:local ./udagram-api-feed
+  - docker build -t udagram-frontend:local ./udagram-frontend
+  - docker build -t reverseproxy:local ./udagram-reverseproxy
+deploy:
+  provider: script
+  skip_cleanup: true
+  script: bash publish.sh
+  on:
+    branch: main

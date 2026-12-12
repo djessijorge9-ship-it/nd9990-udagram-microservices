@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-config
+data:
+  POSTGRES_HOST: "${POSTGRES_HOST}"
+  POSTGRES_DB: "${POSTGRES_DB}"
+  POSTGRES_PORT: "5432"
+  POSTGRES_SSL: "true"
+  NODE_EXTRA_CA_CERTS: /etc/rds/rds.pem
+  AWS_BUCKET: "${AWS_BUCKET}"
+  AWS_REGION: "${AWS_REGION}"
+  URL: http://localhost:8100

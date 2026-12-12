@@ -1,0 +1,6 @@
+<div class="feed" aria-live="polite">
+  <ion-spinner *ngIf="loading" aria-label="Loading photos"></ion-spinner>
+  <p *ngIf="failed">The feed could not load. <button (click)="refresh()">Try again</button></p>
+  <p *ngIf="!failed && !loading && !feedItems.length">No posts yet. Share the first photo.</p>
+  <app-feed-item *ngFor="let item of feedItems" [feedItem]="item"></app-feed-item>
+</div>

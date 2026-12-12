@@ -1,0 +1,8 @@
+<ng-container *ngIf="auth.currentUser$ | async as user; else guest">
+  <span>{{ user.email }}</span>
+  <ion-button (click)="logout()">Log out</ion-button>
+</ng-container>
+<ng-template #guest>
+  <ion-button (click)="presentLogin()">Log in</ion-button>
+  <ion-button fill="solid" color="primary" (click)="presentRegister()">Register</ion-button>
+</ng-template>

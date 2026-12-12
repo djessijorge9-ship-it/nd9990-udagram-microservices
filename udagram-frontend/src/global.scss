@@ -1,0 +1,19 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/padding.css';
+
+main { max-width: 640px; margin: 0 auto; padding: 28px 16px; }
+main header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.6px; }
+app-home ion-content { --background: #f4f7f5; }
+form { margin: 12px auto; max-width: 420px; }
+form h1 { margin: 12px 0 24px; }
+form ion-input { margin: 8px 0 16px; border-bottom: 1px solid #d4e3dd; }
+form img { display: block; max-height: 220px; margin: 12px auto; border-radius: 6px; }
+input[type=file] { display: block; margin-top: 10px; max-width: 100%; }
+[role=alert] { color: #9e2d28; }
+ion-button { text-transform: none; letter-spacing: normal; --border-radius: 20px; --box-shadow: none; }
+ion-modal { --border-radius: 18px; --width: min(95%, 510px); --height: min(90%, 560px); }
